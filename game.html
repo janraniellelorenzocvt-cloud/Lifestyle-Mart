@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pantry Catch Game | Lifestyle Mart</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-image: url('bush.png'); /* */
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        /* Fixed: Changed to inline-block and removed extra padding to wrap canvas tightly */
+        .wood-frame {
+            background-image: url('wood.png'); /* */
+            background-size: cover;
+            border: 12px solid #3d2b1f;
+            display: inline-block; 
+            line-height: 0; /* Removes small baseline gap at the bottom */
+        }
+        canvas { 
+            background-color: rgba(255, 255, 255, 0.9); 
+            display: block;
+        }
+    </style>
+</head>
+<body class="h-screen flex items-center justify-center p-10 overflow-hidden">
+    
+    <a href="index.html" class="absolute top-6 left-6 bg-[#2D5A27] text-white px-5 py-2 rounded-full font-bold shadow-lg z-50">← Back</a>
+    
+    <div class="flex gap-8 items-center max-w-7xl">
+        <div class="relative wood-frame rounded-xl shadow-2xl">
+            <canvas id="gameCanvas" width="800" height="550" class="rounded-sm cursor-pointer"></canvas>
+            
+            <div id="startOverlay" class="absolute inset-0 flex items-center justify-center bg-black/60 z-20 leading-normal">
+                <div class="bg-white p-10 rounded-lg text-center border-4 border-[#4A3728]">
+                    <h2 class="text-3xl font-bold text-[#2D5A27] mb-2">Pantry Catch</h2>
+                    <p class="mb-6 text-gray-600">Click and Drag the 🧺 to move!</p>
+                    <button onclick="startGame()" class="bg-[#2D5A27] text-white px-10 py-4 rounded-full font-bold uppercase tracking-widest hover:scale-105 transition">Start Game</button>
+                </div>
+            </div>
+
+            <div id="gameOverlay" class="absolute inset-0 flex items-center justify-center bg-black/80 hidden z-30 leading-normal">
+                <div class="bg-white p-10 rounded-lg text-center">
+                    <h2 class="text-3xl font-bold text-[#4A3728]">Shift Ended!</h2>
+                    <p id="finalScoreDisplay" class="text-2xl font-bold my-4">Score: 0</p>
+                    <button onclick="location.reload()" class="bg-[#2D5A27] text-white px-8 py-3 rounded-lg font-bold uppercase">Restart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-80 bg-white/95 border-4 border-[#4A3728] rounded-xl p-6 shadow-2xl">
+            <h2 class="text-2xl font-bold text-[#2D5A27] border-b-2 border-[#2D5A27] pb-2 mb-4">Live Shop List</h2>
+            
+            <div class="space-y-3 mb-8">
+                <div class="flex justify-between items-center">
+                    <span>🍎 Apple</span> <span class="font-bold text-green-700">+5pts</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>🍞 Bread</span> <span class="font-bold text-green-700">+10pts</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>🥛 Milk</span> <span class="font-bold text-green-700">+15pts</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>🧀 Cheese</span> <span class="font-bold text-green-700">+20pts</span>
+                </div>
+                <div class="flex justify-between items-center text-red-600">
+                    <span>🤢 Spoiled</span> <span class="font-bold">-5 sec</span>
+                </div>
+            </div>
+
+            <div class="bg-[#F4F1EA] p-4 rounded-lg border-2 border-[#4A3728]/20">
+                <p class="text-gray-500 uppercase text-xs font-bold tracking-widest mb-1">Current Total</p>
+                <p class="text-4xl font-mono font-bold text-[#4A3728] mb-4">⭐ <span id="score">0</span></p>
+                <p class="text-gray-500 uppercase text-xs font-bold tracking-widest mb-1">Time Remaining</p>
+                <p class="text-4xl font-mono font-bold text-[#2D5A27]">⏱️ <span id="timer">30</span>s</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
